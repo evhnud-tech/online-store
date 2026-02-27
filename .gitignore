@@ -1,0 +1,20 @@
+# Зависимости
+node_modules/
+package-lock.json
+
+# Сборки и логи
+build/
+dist/
+*.log
+
+# Файлы среды (не храним ключи и пароли)
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Редакторы
+.vscode/
+.idea/
