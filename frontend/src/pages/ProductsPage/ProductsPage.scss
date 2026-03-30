@@ -1,238 +1,218 @@
-// frontend/src/pages/ProductsPage/ProductsPage.scss
-
-$bg: #0b0f19;
-$panel: rgba(255, 255, 255, 0.03);
-$border: rgba(255, 255, 255, 0.10);
-$text: #e7eaf3;
-
-$primary: rgba(99, 102, 241, 0.55);
-$primaryBg: rgba(99, 102, 241, 0.18);
-$danger: rgba(239, 68, 68, 0.45);
-$dangerBg: rgba(239, 68, 68, 0.12);
-
-@mixin card($radius: 12px) {
-  border-radius: $radius;
-  border: 1px solid $border;
-  background: $panel;
-}
-
-@mixin container($w: 900px) {
-  max-width: $w;
-  width: 100%;
-  margin: 0 auto;
-}
-
-.page {
+.products-page {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: $bg;
-  color: $text;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background-color: #0b0f19;
+  color: #e7eaf3;
 }
 
-.header {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
-
-  &__inner {
-    @include container();
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  &__right {
-    opacity: 0.75;
-    font-size: 13px;
-  }
-
-  .brand {
-    font-weight: 700;
-    letter-spacing: 0.3px;
-  }
+.products-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.02);
 }
 
-.main {
-  flex: 1;
+.products-header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 16px;
   display: flex;
-
-  .container {
-    @include container();
-    padding: 16px;
-  }
-}
-
-.toolbar {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-
-  .title {
-    margin: 0;
-    font-size: 20px;
-  }
+  align-items: center;
 }
 
-.btn {
-  padding: 8px 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+.products-brand {
+  font-weight: 700;
+  font-size: 18px;
+  color: #ec489a;
+}
+
+.products-header-right {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.products-header-right button {
+  padding: 6px 12px;
   background: transparent;
-  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: #e7eaf3;
   cursor: pointer;
-  font-size: 14px;
-
-  &--primary {
-    background: $primaryBg;
-    border: 1px solid $primary;
-  }
-  &--danger {
-    background: $dangerBg;
-    border: 1px solid $danger;
-  }
 }
 
-.list {
+.products-header-right button:hover {
+  background-color: rgba(236, 72, 154, 0.18);
+  border-color: #ec489a;
+  color: #ec489a;
+}
+
+.products-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.products-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.products-add-button {
+  padding: 8px 14px;
+  background-color: rgba(236, 72, 154, 0.18);
+  border: 1px solid #ec489a;
+  border-radius: 10px;
+  color: #ec489a;
+  cursor: pointer;
+}
+
+.products-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.empty {
-  padding: 18px;
-  @include card(12px);
-  border: 1px dashed rgba(255, 255, 255, 0.18);
-  opacity: 0.85;
-  text-align: center;
-}
-
-.productRow {
-  @include card(12px);
+.product-card {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px;
-}
-
-.productMain {
-  display: flex;
   align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-
-  &__id {
-    opacity: 0.7;
-    font-variant-numeric: tabular-nums;
-  }
-  &__name {
-    font-weight: 600;
-  }
-  &__category {
-    opacity: 0.85;
-    background: $primaryBg;
-    padding: 2px 8px;
-    border-radius: 20px;
-    font-size: 12px;
-  }
-  &__price {
-    font-weight: 700;
-    color: lighten($primary, 20%);
-  }
-  &__stock {
-    opacity: 0.85;
-  }
+  padding: 16px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
 }
 
-.productActions {
+.product-info h3 {
+  margin-bottom: 8px;
+  color: #e7eaf3;
+}
+
+.product-category {
+  color: #ec489a;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.product-description {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.product-price {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+.product-actions {
   display: flex;
   gap: 8px;
 }
 
-.footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
-
-  &__inner {
-    @include container();
-    padding: 14px 16px;
-    opacity: 0.7;
-    font-size: 13px;
-  }
-}
-
-// Стили для модального окна
-.backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-
-.modal {
-  width: 100%;
-  max-width: 480px;
-  border-radius: 16px;
-  border: 1px solid $border;
-  background: lighten($bg, 5%);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-  overflow: hidden;
-
-  &__header {
-    padding: 12px 16px;
-    border-bottom: 1px solid $border;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  &__title {
-    font-weight: 700;
-  }
-  &__footer {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 16px;
-  }
-}
-
-.iconBtn {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  border: 1px solid $border;
+.product-edit-btn, .product-delete-btn {
+  padding: 6px 12px;
   background: transparent;
-  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
   cursor: pointer;
 }
 
-.form {
-  padding: 16px;
+.product-edit-btn {
+  color: #60a5fa;
+}
+
+.product-edit-btn:hover {
+  background-color: rgba(96, 165, 250, 0.1);
+}
+
+.product-delete-btn {
+  color: #f87171;
+}
+
+.product-delete-btn:hover {
+  background-color: rgba(248, 113, 113, 0.1);
+}
+
+.products-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #e7eaf3;
+}
+
+.products-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.products-modal {
+  background-color: #1a1f2e;
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 450px;
+}
+
+.products-modal h2 {
+  margin-bottom: 20px;
+  color: #e7eaf3;
+}
+
+.products-modal form {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 13px;
-  opacity: 0.95;
+.products-modal input, .products-modal textarea {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #e7eaf3;
+  font-size: 14px;
 }
 
-.input {
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid $border;
-  background: rgba(255, 255, 255, 0.04);
-  color: inherit;
+.products-modal input:focus, .products-modal textarea:focus {
   outline: none;
+  border-color: #ec489a;
+}
+
+.products-modal textarea {
+  resize: vertical;
+}
+
+.products-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.products-modal-actions button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.products-modal-actions button:first-child {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e7eaf3;
+}
+
+.products-modal-actions button:last-child {
+  background-color: rgba(236, 72, 154, 0.18);
+  border: 1px solid #ec489a;
+  color: #ec489a;
 }

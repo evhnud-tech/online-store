@@ -1,4 +1,3 @@
-// frontend/src/components/ProductModal.jsx
 import React, { useEffect, useState } from 'react';
 
 export default function ProductModal({ open, mode, initialProduct, onClose, onSubmit }) {
@@ -26,7 +25,7 @@ export default function ProductModal({ open, mode, initialProduct, onClose, onSu
 
   if (!open) return null;
 
-  const title = mode === 'edit' ? 'Редактирование котяток' : 'Создание котяток';
+  const title = mode === 'edit' ? 'Редактирование котят' : 'Добавление котят';
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -36,7 +35,7 @@ export default function ProductModal({ open, mode, initialProduct, onClose, onSu
     const parsedStock = Number(stock);
 
     if (!trimmedName) {
-      alert('Введите название котят');
+      alert('Введите название');
       return;
     }
     if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
@@ -94,7 +93,7 @@ export default function ProductModal({ open, mode, initialProduct, onClose, onSu
               className="input"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Краткое описание котят"
+              placeholder="Краткое описание"
               rows="3"
             />
           </label>

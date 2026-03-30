@@ -1,4 +1,3 @@
-// frontend/src/components/ProductItem.jsx
 import React from 'react';
 
 export default function ProductItem({ product, onEdit, onDelete }) {
@@ -12,12 +11,16 @@ export default function ProductItem({ product, onEdit, onDelete }) {
         <span className="productMain__stock">Наличие: {product.stock}</span>
       </div>
       <div className="productActions">
-        <button className="btn" onClick={() => onEdit(product)}>
-          ✎
-        </button>
-        <button className="btn btn--danger" onClick={() => onDelete(product.id)}>
-          🗑
-        </button>
+        {onEdit && (
+          <button className="btn" onClick={() => onEdit(product)}>
+            ✎
+          </button>
+        )}
+        {onDelete && (
+          <button className="btn btn--danger" onClick={() => onDelete(product.id)}>
+            🗑
+          </button>
+        )}
       </div>
     </div>
   );
